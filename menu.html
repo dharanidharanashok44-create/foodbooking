@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodBookings - Menu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .card-body .btn {
+      margin-right: 10px; 
+      margin-top: 5px;    
+    }
+    .dish-img { height: 200px; object-fit: cover; }
+    #cartSidebar {
+      position: fixed;
+      top: 70px; 
+      right: 0;
+      width: 280px;
+      height: calc(100% - 70px); 
+      overflow-y: auto;
+      display: none;
+      z-index: 1050;
+      box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+      background: #fff;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <img src="food.jpg" alt="Logo" width="40" height="40" class="me-2 rounded-circle"> Food bookings
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item ms-3">
+          <button class="btn btn-outline-light position-relative" id="cartButton">
+            <i class="bi bi-cart-fill"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" id="cartCount">0</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="cartSidebar">
+  <h5>Your Cart</h5>
+  <ul class="list-group mb-3" id="cartItems"></ul>
+  <h6>Total: ₹<span id="cartTotal">0</span></h6>
+  <button class="btn btn-danger w-100 mt-2" id="checkoutBtn">Place Order</button>
+</div>
+
+<div class="container py-5">
+  <h2 class="text-center mb-4">Our Menu</h2>
+
+  <ul class="nav nav-pills justify-content-center mb-4" id="menuTabs" role="tablist">
+    <li class="nav-item">
+      <button class="nav-link active" id="breakfast-tab" data-bs-toggle="pill" data-bs-target="#breakfast" type="button">Breakfast</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" id="lunch-tab" data-bs-toggle="pill" data-bs-target="#lunch" type="button">Lunch</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" id="dinner-tab" data-bs-toggle="pill" data-bs-target="#dinner" type="button">Dinner</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" id="snacks-tab" data-bs-toggle="pill" data-bs-target="#snacks" type="button">Snacks</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+
+    <!-- BREAKFAST -->
+    <div class="tab-pane fade show active" id="breakfast">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card"><img src="https://static.toiimg.com/photo/65164556.cms?width=500&resizemode=4&imgsize=123210" class="card-img-top dish-img"><div class="card-body text-center"><h5>Dosa</h5><p>₹80</p><button class="btn btn-success add-cart-btn" data-name="Dosa" data-price="80">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmfIVRZh_lH8ZznJ-ZAHvxZiE4JZmGWh3ASg&s" class="card-img-top dish-img"><div class="card-body text-center"><h5>Idli</h5><p>₹60</p><button class="btn btn-success add-cart-btn" data-name="Idli" data-price="60">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.foodie-trail.com/wp-content/uploads/2022/12/PHOTO-2022-12-14-21-39-40.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Poha</h5><p>₹50</p><button class="btn btn-success add-cart-btn" data-name="Poha" data-price="50">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://vismaifood.com/storage/app/uploads/public/cd5/0f6/a62/thumb__1200_0_0_0_auto.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Upma</h5><p>₹55</p><button class="btn btn-success add-cart-btn" data-name="Upma" data-price="55">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://cdn.cdnparenting.com/articles/2020/04/08124906/Appam-Recipe.webp" class="card-img-top dish-img"><div class="card-body text-center"><h5>Appam</h5><p>₹70</p><button class="btn btn-success add-cart-btn" data-name="Appam" data-price="70">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://i.pinimg.com/564x/92/cf/e8/92cfe8f965bf0d6f8b310a42683c1a2f.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Paratha</h5><p>₹80</p><button class="btn btn-success add-cart-btn" data-name="Paratha" data-price="80">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://static.toiimg.com/thumb/62296013.cms?imgsize=610059&width=800&height=800" class="card-img-top dish-img"><div class="card-body text-center"><h5>Pesarattu</h5><p>₹75</p><button class="btn btn-success add-cart-btn" data-name="Pesarattu" data-price="75">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.flavourstreat.com/wp-content/uploads/2022/12/ven-pongal-recipe-instant-pot.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Pongal</h5><p>₹65</p><button class="btn btn-success add-cart-btn" data-name="Pongal" data-price="65">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://i.ytimg.com/vi/Hw6Fb2bbVeg/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCnqGRaIA_DWMPg_UJ4_QbhiK7DEA" class="card-img-top dish-img"><div class="card-body text-center"><h5>Chole Bhature</h5><p>₹120</p><button class="btn btn-success add-cart-btn" data-name="Chole Bhature" data-price="120">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.sharmispassions.com/wp-content/uploads/2011/01/MeduVadai3.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Medu Vada</h5><p>₹55</p><button class="btn btn-success add-cart-btn" data-name="Medu Vada" data-price="55">Add to Cart</button></div></div></div>
+      </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="tab-pane fade" id="lunch">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card"><img src="https://www.shutterstock.com/image-photo/traditional-chicken-biryani-served-brass-600nw-2622739739.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Biryani</h5><p>₹250</p><button class="btn btn-success add-cart-btn" data-name="Biryani" data-price="250">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.sharmispassions.com/wp-content/uploads/2011/01/VegFriedRice2.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Fried Rice</h5><p>₹180</p><button class="btn btn-success add-cart-btn" data-name="Fried Rice" data-price="180">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://vaya.in/recipes/wp-content/uploads/2018/03/Curd-Rice.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Curd Rice</h5><p>₹90</p><button class="btn btn-success add-cart-btn" data-name="Curd Rice" data-price="90">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://gomathivelappan339.wordpress.com/wp-content/uploads/2020/06/20200608_2355346814300441667612348.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Sambar Rice</h5><p>₹120</p><button class="btn btn-success add-cart-btn" data-name="Sambar Rice" data-price="120">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://i.ytimg.com/vi/S582ox6c4l4/maxresdefault.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Lemon Rice</h5><p>₹100</p><button class="btn btn-success add-cart-btn" data-name="Lemon Rice" data-price="100">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.savoryexperiments.com/wp-content/uploads/2024/01/Tomato-Rice-11.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Tomato Rice</h5><p>₹110</p><button class="btn btn-success add-cart-btn" data-name="Tomato Rice" data-price="110">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.licious.in/blog/wp-content/uploads/2022/12/Shutterstock_1043177881-600x600.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Chicken Fried Rice</h5><p>₹200</p><button class="btn btn-success add-cart-btn" data-name="Chicken Fried Rice" data-price="200">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://salasdaily.com/cdn/shop/products/VegFriedRice.jpg?v=1637640487" class="card-img-top dish-img"><div class="card-body text-center"><h5>Veg Fried Rice</h5><p>₹150</p><button class="btn btn-success add-cart-btn" data-name="Veg Fried Rice" data-price="150">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://i.ytimg.com/vi/uNXc8uH1AMo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAFPoGHNLOqypS4po4kdFsSIcBp5w" class="card-img-top dish-img"><div class="card-body text-center"><h5>Veg Biryani</h5><p>₹200</p><button class="btn btn-success add-cart-btn" data-name="Veg Biryani" data-price="200">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://i.ytimg.com/vi/gfVrC3uzVXQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC-6H-BxMyOlabtxyonbPjLnzD72Q" class="card-img-top dish-img"><div class="card-body text-center"><h5>Mutton Biryani</h5><p>₹280</p><button class="btn btn-success add-cart-btn" data-name="Mutton Biryani" data-price="280">Add to Cart</button></div></div></div>
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="tab-pane fade" id="dinner">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card"><img src="https://cdn.dotpe.in/longtail/store-items/9145870/ZcqUFSQj.webp" class="card-img-top dish-img"><div class="card-body text-center"><h5>Cheese Pizza</h5><p>₹299</p><button class="btn btn-success add-cart-btn" data-name="Cheese Pizza" data-price="299">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://images.immediate.co.uk/production/volatile/sites/30/2025/04/Crispiest-buttermilk-fried-chicken-burgers-90854e5.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Chicken Burger</h5><p>₹199</p><button class="btn btn-success add-cart-btn" data-name="Chicken Burger" data-price="199">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://prolicious.com/cdn/shop/articles/Masala_Pasta_Recipe.jpg?v=1705482430" class="card-img-top dish-img"><div class="card-body text-center"><h5>Pasta</h5><p>₹180</p><button class="btn btn-success add-cart-btn" data-name="Pasta" data-price="180">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.subbuskitchen.com/wp-content/uploads/2014/01/Veg-Noodles.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Noodles</h5><p>₹160</p><button class="btn btn-success add-cart-btn" data-name="Noodles" data-price="160">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://thumbs.dreamstime.com/b/artisan-chicken-shawarma-burrito-grilled-vegetables-delicious-served-bed-fresh-parsley-366381769.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Shawarma</h5><p>₹200</p><button class="btn btn-success add-cart-btn" data-name="Shawarma" data-price="200">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://khinskitchen.com/wp-content/uploads/2024/03/chicken-kebab-04.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Kebab</h5><p>₹220</p><button class="btn btn-success add-cart-btn" data-name="Kebab" data-price="220">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://orders.popskitchen.in/storage/2024/09/image-358.png" class="card-img-top dish-img"><div class="card-body text-center"><h5>Paneer Tikka</h5><p>₹180</p><button class="btn btn-success add-cart-btn" data-name="Paneer Tikka" data-price="180">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://disheswithdad.com/wp-content/uploads/2021/05/jerk-chicken-06-720x540.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Grilled Chicken</h5><p>₹240</p><button class="btn btn-success add-cart-btn" data-name="Grilled Chicken" data-price="240">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2024/02/paneer-kathi-roll-recipe.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Paneer Roll</h5><p>₹160</p><button class="btn btn-success add-cart-btn" data-name="Paneer Roll" data-price="160">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://aartimadan.com/wp-content/uploads/2023/02/Paneer-Cutlet.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Veg Cutlet</h5><p>₹100</p><button class="btn btn-success add-cart-btn" data-name="Veg Cutlet" data-price="100">Add to Cart</button></div></div></div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="tab-pane fade" id="snacks">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card"><img src="https://paattiskitchen.com/wp-content/uploads/2023/03/kmc_20230226_232129.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Samosa</h5><p>₹40</p><button class="btn btn-success add-cart-btn" data-name="Samosa" data-price="40">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://pipingpotcurry.com/wp-content/uploads/2022/10/Air-fryer-onion-pakora-Piping-Pot-Curry-1-500x500.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Pakora</h5><p>₹50</p><button class="btn btn-success add-cart-btn" data-name="Pakora" data-price="50">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://i.ytimg.com/vi/fMJQOsM87fM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBSLnevjaPor2Fw4-YwrYaPBMpOaw" class="card-img-top dish-img"><div class="card-body text-center"><h5>Bhel Puri</h5><p>₹60</p><button class="btn btn-success add-cart-btn" data-name="Bhel Puri" data-price="60">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://junifoods.com/wp-content/uploads/2023/11/Easy-Chicken-Momo-Dumplings-Sajilo-Kukhura-ko-Momo-%E0%A4%B8%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A5%8B-%E0%A4%95%E0%A5%81%E0%A4%96%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%95%E0%A5%8B-%E0%A4%AE%E0%A4%AE-500x375.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Momos</h5><p>₹70</p><button class="btn btn-success add-cart-btn" data-name="Momos" data-price="70">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://t3.ftcdn.net/jpg/05/26/67/36/360_F_526673624_MWQkxo3etLNTQbyfJpeBhoRlF4jTOS8H.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Pav Bhaji</h5><p>₹90</p><button class="btn btn-success add-cart-btn" data-name="Pav Bhaji" data-price="90">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2024/05/veg-cheese-sandwich-recipe.webp" class="card-img-top dish-img"><div class="card-body text-center"><h5>Veg Sandwich</h5><p>₹80</p><button class="btn btn-success add-cart-btn" data-name="Veg Sandwich" data-price="80">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://static.toiimg.com/thumb/54659021.cms?imgsize=275086&width=800&height=800" class="card-img-top dish-img"><div class="card-body text-center"><h5>French Fries</h5><p>₹60</p><button class="btn btn-success add-cart-btn" data-name="French Fries" data-price="60">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://aartimadan.com/wp-content/uploads/2020/10/corn-chaat.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Corn Chaat</h5><p>₹70</p><button class="btn btn-success add-cart-btn" data-name="Corn Chaat" data-price="70">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://market-resized.envatousercontent.com/photodune.net/EVA/TRX/d1/96/e3/8d/94/v1_E10/E108M7RM.jpg?auto=format&q=94&mark=https%3A%2F%2Fassets.market-storefront.envato-static.com%2Fwatermarks%2Fphoto-260724.png&opacity=0.2&cf_fit=contain&w=590&h=394&s=6d135602954c208534451443d4dce99b04365d81a6845e8a2fdcbc8ef0849dd2" class="card-img-top dish-img"><div class="card-body text-center"><h5>Veg Roll</h5><p>₹80</p><button class="btn btn-success add-cart-btn" data-name="Veg Roll" data-price="80">Add to Cart</button></div></div></div>
+        <div class="col-md-4"><div class="card"><img src="https://natashaskitchen.com/wp-content/uploads/2021/08/Grilled-Cheese-Sandwich-SQ.jpg" class="card-img-top dish-img"><div class="card-body text-center"><h5>Cheese Toast</h5><p>₹60</p><button class="btn btn-success add-cart-btn" data-name="Cheese Toast" data-price="60">Add to Cart</button></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Get user email from sessionStorage (should be set after login)
+let userEmail = sessionStorage.getItem('userEmail');
+
+// If no email, prompt user
+if (!userEmail) {
+  userEmail = prompt('Please enter your email to continue:');
+  if (userEmail) {
+    sessionStorage.setItem('userEmail', userEmail);
+  }
+}
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+const buttons = document.querySelectorAll('.add-cart-btn');
+const cartItemsEl = document.getElementById('cartItems');
+const cartCountEl = document.getElementById('cartCount');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartSidebar = document.getElementById('cartSidebar');
+
+function updateCart() {
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    const li = document.createElement('li');
+    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+    li.innerHTML = `
+      <span>${item.name} x${item.qty}</span>
+      <span>
+        ₹${item.price * item.qty}
+        <button class="btn btn-sm btn-danger ms-2" onclick="removeItem(${index})">&times;</button>
+      </span>
+    `;
+    cartItemsEl.appendChild(li);
+  });
+  cartCountEl.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+  cartTotalEl.innerText = total;
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+// Add to cart functionality
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const name = btn.getAttribute('data-name');
+    const price = parseInt(btn.getAttribute('data-price'));
+
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({name, price, qty: 1});
+    }
+
+    updateCart();
+    cartSidebar.style.display = 'block';
+  });
+});
+
+// Toggle cart sidebar
+document.getElementById('cartButton').addEventListener('click', () => {
+  cartSidebar.style.display = cartSidebar.style.display === 'none' || cartSidebar.style.display === '' ? 'block' : 'none';
+});
+
+// CHECKOUT - PLACE ORDER TO SERVER
+document.getElementById('checkoutBtn').addEventListener('click', async function() {
+  if (cart.length === 0) {
+    alert('Your cart is empty!');
+    return;
+  }
+
+  if (!userEmail) {
+    userEmail = prompt('Please enter your email:');
+    if (!userEmail) {
+      alert('Email is required to place order');
+      return;
+    }
+    sessionStorage.setItem('userEmail', userEmail);
+  }
+
+  let total = 0;
+  cart.forEach(item => {
+    total += item.price * item.qty;
+  });
+
+  const deliveryAddress = prompt('Enter delivery address:') || 'Not provided';
+  const phone = prompt('Enter phone number:') || 'Not provided';
+
+  try {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        email: userEmail,
+        items: cart,
+        total: total,
+        deliveryAddress: deliveryAddress,
+        phone: phone
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert(`✅ Order placed successfully!\n\nOrder ID: ${data.order.orderId}\nTotal: ₹${total}`);
+      
+      // Clear cart
+      cart = [];
+      localStorage.removeItem('cart');
+      updateCart();
+      cartSidebar.style.display = 'none';
+    } else {
+      alert('Error: ' + data.message);
+    }
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert('Failed to place order. Make sure your server is running on port 3000!');
+  }
+});
+
+updateCart();
+</script>
+</body>
+</html>
